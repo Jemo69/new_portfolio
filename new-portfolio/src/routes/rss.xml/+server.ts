@@ -5,7 +5,7 @@ import { desc } from 'drizzle-orm';
 export const GET = async () => {
 	const posts = await db.select().from(blog).orderBy(desc(blog.createdAt));
 
-	const siteUrl ='https://new-portfolio-ten-amber.vercel.app';
+	const siteUrl ='https://jeremy-nwachukwu.vercel.app';
 	const siteTitle = 'Ifeanyichukwu Jeremy Nwachukwu — Portfolio';
 	const siteDescription = 'Tactical Web Development and Software Engineering insights from Ifeanyichukwu Jeremy Nwachukwu.';
 

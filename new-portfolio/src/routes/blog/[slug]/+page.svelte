@@ -75,7 +75,7 @@
 						name: 'Ifeanyichukwu Jeremy Nwachukwu'
 					},
 					datePublished: formatDate(blogpost.createdAt),
-					url: `https://new-portfolio-ten-amber.vercel.app/blog/${blogpost.slug}`
+					url: `https://jeremy-nwachukwu.vercel.app/blog/${blogpost.slug}`
 				})
 			: ''
 	);
@@ -87,7 +87,7 @@
 	<SEO
 		title={blogpost.title}
 		{description}
-		canonical={`https://new-portfolio-ten-amber.vercel.app/blog/${blogpost.slug}`}
+		canonical={`https://jeremy-nwachukwu.vercel.app/blog/${blogpost.slug}`}
 		ogType="article"
 		articleData={{
 			publishedTime: formatDate(blogpost.createdAt),

@@ -25,7 +25,7 @@
 <SEO
 	title="Jeremy Portfolio"
 	description="A {age}-year-old developer and designer building fast, precise tactical digital experiences."
-	canonical="https://new-portfolio-ten-amber.vercel.app/"
+	canonical="https://jeremy-nwachukwu.vercel.app/"
 />
 
 <div class="flex flex-col">

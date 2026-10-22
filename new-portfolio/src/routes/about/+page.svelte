@@ -38,7 +38,7 @@
 <SEO
 	title="ABOUT"
 	description="Learn about Ifeanyichukwu Jeremy Nwachukwu, the engineer behind this portfolio. Expertise in software development and tactical digital experiences."
-	canonical="https://new-portfolio-ten-amber.vercel.app/about"
+	canonical="https://jeremy-nwachukwu.vercel.app/about"
 />
 
 <div class="flex flex-col gap-16">

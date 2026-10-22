@@ -36,7 +36,7 @@
 <SEO
 	title="Contact"
 	description="Reach out for product design, frontend engineering, and collaboration. Open for new projects."
-	canonical="https://new-portfolio-ten-amber.vercel.app/contact"
+	canonical="https://jeremy-nwachukwu.vercel.app/contact"
 />
 
 <div class="py-6">

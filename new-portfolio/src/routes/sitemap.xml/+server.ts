@@ -3,7 +3,7 @@ import { blog } from '$lib/server/db/schema';
 
 export const GET = async () => {
 	const posts = await db.select().from(blog);
-	const siteUrl = 'https://new-portfolio-ten-amber.vercel.app';
+	const siteUrl = 'https://jeremy-nwachukwu.vercel.app';
 	
 	const pages = [
 		'',

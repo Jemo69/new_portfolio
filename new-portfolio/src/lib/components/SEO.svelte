@@ -21,7 +21,7 @@
 		description,
 		canonical,
 		ogType = 'website',
-		ogImage = 'https://new-portfolio-ten-amber.vercel.app/logo.ico',
+		ogImage = 'https://jeremy-nwachukwu.vercel.app/logo.ico',
 		ogImageAlt = 'Jeremy Nwachukwu Logo',
 		twitterCard = 'summary_large_image',
 		articleData,

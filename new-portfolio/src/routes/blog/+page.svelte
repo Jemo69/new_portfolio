@@ -17,7 +17,7 @@
 <SEO
 	title="Blog"
 	description="Read the latest insights on tactical web development, Svelte, and engineering challenges from Jeremy Nwachukwu."
-	canonical="https://new-portfolio-ten-amber.vercel.app/blog"
+	canonical="https://jeremy-nwachukwu.vercel.app/blog"
 />
 
 <div class="flex flex-col gap-12">
