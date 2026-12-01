@@ -38,7 +38,7 @@
 	});
 </script>
 
-<nav class="sticky top-0 z-50 border-b-2 border-stark-white bg-onyx px-6 py-3">
+<nav aria-label="Primary navigation" class="sticky top-0 z-50 border-b-2 border-stark-white bg-onyx px-6 py-3">
 	<div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
 		<a href="/" class="no-underline">
 			<span class="block border-2 border-stark-white bg-true-black px-3 py-2 text-sm font-black tracking-[0.14em] text-stark-white uppercase sm:px-4 sm:text-lg sm:tracking-[0.18em]">
