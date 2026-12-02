@@ -1,95 +1,102 @@
 <script lang="ts">
 	import Button from '$lib/components/ui/Button.svelte';
-	import { experiences, tools, currentAge } from '$lib/list.svelte';
+	import {
+		experiences,
+		tools,
+		currentAge,
+		formatAgePhrase,
+		SITE_URL,
+		PORTRAIT_URL,
+		buildPageJsonLd,
+		createResumeDownload
+	} from '$lib/list.svelte';
 	import { DownloadResume } from '../contact/data.remote';
 	import { reveal } from '$lib/actions/reveal';
 	import SEO from '$lib/components/SEO.svelte';
 
-	let downloading = $state(false);
-	let downloadError = $state<string | null>(null);
+	const { resume, handleDownload } = createResumeDownload(DownloadResume);
 	const age = currentAge();
-	async function handleDownload() {
-		downloading = true;
-		downloadError = null;
+	const agePhrase = formatAgePhrase(age);
+	const aboutDescription =
+		'Meet Ifeanyichukwu Jeremy Nwachukwu, a full-stack software engineer and designer building fast web systems with SvelteKit, TypeScript, Python, and PostgreSQL.';
 
-		const result = await DownloadResume();
-
-		downloading = false;
-		if (!result.ok) {
-			downloadError = result.error ?? 'Download failed';
-			return;
-		}
-
-		// Convert Uint8Array to Blob and trigger browser download
-		const blob = new Blob([result.data], { type: result.mimeType });
-		const url = URL.createObjectURL(blob);
-
-		const a = document.createElement('a');
-		a.href = url;
-		a.download = result.filename; // already resolved on the server
-		document.body.appendChild(a);
-		a.click();
-		a.remove();
-
-		URL.revokeObjectURL(url);
-	}
+	const jsonLd = buildPageJsonLd('about', aboutDescription);
 </script>
 
 <SEO
-	title="ABOUT"
-	description="Learn about Ifeanyichukwu Jeremy Nwachukwu, the engineer behind this portfolio. Expertise in software development and tactical digital experiences."
-	canonical="https://jeremy-nwachukwu.vercel.app/about"
+	title="About"
+	description={aboutDescription}
+	canonical={`${SITE_URL}/about`}
+	ogImage={PORTRAIT_URL}
+	ogImageAlt="Portrait of Ifeanyichukwu Jeremy Nwachukwu, software engineer"
+	{jsonLd}
 />
 
 <div class="flex flex-col gap-16">
+	<nav aria-label="Breadcrumb" class="w-fit border-2 border-stark-white bg-true-black px-4 py-2">
+		<ol
+			class="flex items-center gap-3 text-[11px] font-bold tracking-[0.18em] text-stark-white uppercase"
+		>
+			<li>
+				<a
+					href="/"
+					class="text-stark-white/70 underline-offset-4 hover:text-stark-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stark-white"
+				>
+					Home
+				</a>
+			</li>
+			<li aria-hidden="true" class="text-stark-white/40">/</li>
+			<li aria-current="page" class="text-stark-white">About</li>
+		</ol>
+	</nav>
+
 	<!-- HERO SECTION -->
 	<header class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[auto_1fr]">
-		<div
-			class="h-44 w-44 shrink-0 border-2 border-stark-white bg-true-black"
-			use:reveal
-		>
+		<div class="h-44 w-44 shrink-0 border-2 border-stark-white bg-true-black" use:reveal>
 			<img
-				src="https://8331whtezt.ufs.sh/f/KXoBapOHo7mg5ot2RXyDyEuRVm8kGiJwPQ6vNaUAhordHSTM"
-				alt="Portrait of Jeremy"
-				class="h-full w-full object-cover grayscale transition-all duration-300 hover:grayscale-0"
+				src={PORTRAIT_URL}
+				alt="Portrait of Ifeanyichukwu Jeremy Nwachukwu, software engineer"
+				width="176"
+				height="176"
+				fetchpriority="high"
+				decoding="async"
+				class="h-full w-full object-cover grayscale transition-[filter] duration-150 ease-out hover:grayscale-0"
 			/>
 		</div>
 		<div class="flex flex-col gap-6 text-center lg:text-left">
-			<h1 class="text-4xl font-black tracking-[-0.02em] uppercase sm:text-6xl">
-				Jeremy Nwachukwu
-			</h1>
-			<p class="max-w-2xl text-lg font-semibold leading-8 text-stark-white/85 sm:text-xl">
-				I'm Ifeanyichukwu — Jeremy, for short — a {age}-year-old software engineer
-				building tactical digital experiences. I work across the frontend, the backend,
-				and the line between them.
+			<h1 class="text-4xl font-black tracking-[-0.02em] uppercase sm:text-6xl">Jeremy Nwachukwu</h1>
+			<p class="max-w-2xl text-lg leading-8 font-semibold text-stark-white/85 sm:text-xl">
+				I'm Ifeanyichukwu — Jeremy, for short — {agePhrase} full-stack software engineer and UI designer.
+				I build fast web applications, APIs, and interfaces across the frontend, the backend, and the
+				line between them.
 			</p>
-			<div class="flex flex-wrap items-center gap-4 justify-center lg:justify-start">
-				<Button onclick={handleDownload} variant="secondary">
-					{downloading ? 'Transmitting...' : 'Download resume'}
+			<div
+				class="flex flex-wrap items-center justify-center gap-4 lg:justify-start"
+				aria-busy={resume.downloading}
+			>
+				<Button onclick={handleDownload} variant="secondary" disabled={resume.downloading}>
+					{resume.downloading ? 'Downloading...' : 'Download resume'}
 				</Button>
 			</div>
-			{#if downloadError}
-				<p class="font-bold tracking-[0.16em] text-stark-white uppercase">{downloadError}</p>
+			{#if resume.error}
+				<p role="alert" class="text-sm font-semibold text-stark-white">{resume.error}</p>
 			{/if}
 		</div>
 	</header>
 
-	<main class="grid grid-cols-1 gap-12 lg:grid-cols-[2fr_1fr]">
+	<div class="grid grid-cols-1 gap-12 lg:grid-cols-[2fr_1fr]">
 		<!-- LEFT COLUMN -->
 		<div class="flex flex-col gap-12">
-			<section
-				class="border-2 border-stark-white bg-true-black p-6 sm:p-8"
-				use:reveal
-			>
+			<section class="border-2 border-stark-white bg-true-black p-6 sm:p-8" use:reveal>
 				<div class="mb-6 flex items-center justify-between border-b-2 border-stark-white/25 pb-4">
 					<h2 class="text-sm font-black tracking-[0.24em] uppercase">Story & philosophy</h2>
 				</div>
 				<p class="max-w-2xl leading-relaxed text-stark-white/80">
-					I learned to code by building things I wanted to exist and breaking them until
-					they worked. That habit turned into a trade: clean systems, honest interfaces,
-					and software that does what it says. I believe great design is about solving
-					real problems, not decorating them. My approach is rooted in empathy,
-					collaboration, and a relentless pursuit of simplicity.
+					I learned to code by building things I wanted to exist and breaking them until they
+					worked. That habit turned into a trade: clean systems, honest interfaces, and software
+					that does what it says. I believe great design is about solving real problems, not
+					decorating them. My approach is rooted in empathy, collaboration, and a relentless pursuit
+					of simplicity.
 				</p>
 			</section>
 
@@ -138,25 +145,33 @@
 					<div class="border-2 border-stark-white/30">
 						<img
 							src="https://8331whtezt.ufs.sh/f/KXoBapOHo7mg5KZJGLyDyEuRVm8kGiJwPQ6vNaUAhordHSTM"
-							alt=""
-							class="h-full w-full object-cover grayscale transition-all duration-300 hover:grayscale-0"
+							alt="Jeremy Nwachukwu outside of software engineering"
+							width="320"
+							height="320"
+							loading="lazy"
+							decoding="async"
+							class="aspect-square h-full w-full object-cover grayscale transition-[filter] duration-150 ease-out hover:grayscale-0"
 						/>
 					</div>
 					<div class="border-2 border-stark-white/30">
 						<img
 							src="https://8331whtezt.ufs.sh/f/KXoBapOHo7mgRRf9PvaNCdjpzBuK7vHeO4FDo5b1GXgw8Q2c"
-							class="h-full w-full object-cover grayscale transition-all duration-300 hover:grayscale-0"
-							alt=""
+							alt="Jeremy Nwachukwu involved in community and personal hobbies"
+							width="320"
+							height="320"
+							loading="lazy"
+							decoding="async"
+							class="aspect-square h-full w-full object-cover grayscale transition-[filter] duration-150 ease-out hover:grayscale-0"
 						/>
 					</div>
 				</div>
 				<p class="text-sm leading-relaxed text-stark-white/65">
-					When I'm not coding, you can find me helping at my church or playing Super Smash
-					Bros. I believe creativity thrives on diverse experiences.
+					When I'm not coding, you can find me helping at my church or playing Super Smash Bros. I
+					believe creativity thrives on diverse experiences.
 				</p>
 			</section>
 		</aside>
-	</main>
+	</div>
 </div>
 
 <style>
