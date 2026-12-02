@@ -9,6 +9,10 @@
 		{ label: 'Contact', href: '/contact' }
 	];
 
+	function isActivePath(pathname: string, href: string): boolean {
+		return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+	}
+
 	let isOpen = $state(false);
 
 	$effect(() => {
@@ -38,17 +42,22 @@
 	});
 </script>
 
-<nav aria-label="Primary navigation" class="sticky top-0 z-50 border-b-2 border-stark-white bg-onyx px-6 py-3">
+<nav
+	aria-label="Primary navigation"
+	class="sticky top-0 z-50 border-b-2 border-stark-white bg-onyx px-6 py-3"
+>
 	<div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
 		<a href="/" class="no-underline">
-			<span class="block border-2 border-stark-white bg-true-black px-3 py-2 text-sm font-black tracking-[0.14em] text-stark-white uppercase sm:px-4 sm:text-lg sm:tracking-[0.18em]">
+			<span
+				class="block border-2 border-stark-white bg-true-black px-3 py-2 text-sm font-black tracking-[0.14em] text-stark-white uppercase sm:px-4 sm:text-lg sm:tracking-[0.18em]"
+			>
 				JEREMY<span class="text-stark-white/50">_NWACHUKWU</span>
 			</span>
 		</a>
 
 		<div class="hidden items-center gap-1 md:flex">
 			{#each navItems as item}
-				{@const isActive = $page.url.pathname === item.href}
+				{@const isActive = isActivePath($page.url.pathname, item.href)}
 				<a
 					href={item.href}
 					aria-current={isActive ? 'page' : undefined}
@@ -108,7 +117,7 @@
 	>
 		<div class="flex min-h-full flex-col items-center justify-center gap-3 px-6 py-20">
 			{#each navItems as item, i (item.href)}
-				{@const isActive = $page.url.pathname === item.href}
+				{@const isActive = isActivePath($page.url.pathname, item.href)}
 				<a
 					href={item.href}
 					aria-current={isActive ? 'page' : undefined}

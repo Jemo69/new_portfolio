@@ -8,21 +8,16 @@ const SITE_URL = 'https://jeremy-nwachukwu.vercel.app';
 const formatExcerpt = (content: string | null): string => {
 	if (!content) return '';
 	return content
+		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
 		.replace(/[#*_`>\[\]]/g, '')
 		.replace(/\s+/g, ' ')
 		.trim()
 		.slice(0, 160);
 };
 
-export const GET: RequestHandler = async () => {
-	let posts: Array<{
-		title: string | null;
-		slug: string;
-		content: string | null;
-	}> = [];
-
+async function getPosts() {
 	try {
-		posts = await db
+		return await db
 			.select({
 				title: blog.title,
 				slug: blog.slug,
@@ -30,9 +25,14 @@ export const GET: RequestHandler = async () => {
 			})
 			.from(blog)
 			.orderBy(desc(blog.createdAt));
-	} catch {
-		posts = [];
+	} catch (error) {
+		console.error('[llms.txt] Failed to load blog posts:', error);
+		return [];
 	}
+}
+
+export const GET: RequestHandler = async () => {
+	const posts = await getPosts();
 
 	const postLines =
 		posts.length > 0
@@ -67,7 +67,7 @@ ${postLines}
 	return new Response(body, {
 		headers: {
 			'Content-Type': 'text/plain; charset=utf-8',
-			'Cache-Control': 'max-age=0, s-maxage=3600'
+			'Cache-Control': 'public, max-age=0, s-maxage=300'
 		}
 	});
 };
