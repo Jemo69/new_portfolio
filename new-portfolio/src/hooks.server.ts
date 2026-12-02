@@ -2,6 +2,8 @@ import type { Handle } from '@sveltejs/kit';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const nonce = crypto.randomUUID().replace(/-/g, '');
+	// SvelteKit emits its bootstrap as `<script>{ __sveltekit_... }`; keep this
+	// regex coupled to that markup so the per-request nonce actually applies.
 	const response = await resolve(event, {
 		transformPageChunk: ({ html }) =>
 			html.replace(/<script>(\s*\{\s*__sveltekit_)/g, `<script nonce="${nonce}">$1`)
@@ -26,8 +28,16 @@ export const handle: Handle = async ({ event, resolve }) => {
 	response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
 	response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
+	if (response.headers.get('content-type')?.startsWith('text/html')) {
+		// A per-request nonce makes HTML bodies vary every time, so revalidation
+		// cannot produce a stable 304; do not advertise a cacheable representation.
+		response.headers.set('Cache-Control', 'no-store');
+	}
+
+	const forwardedProto = event.request.headers.get('x-forwarded-proto') ?? '';
 	const isHttps =
-		event.url.protocol === 'https:' || event.request.headers.get('x-forwarded-proto') === 'https';
+		event.url.protocol === 'https:' ||
+		forwardedProto.split(',').some((proto) => proto.trim() === 'https');
 	if (isHttps) {
 		response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
 	}

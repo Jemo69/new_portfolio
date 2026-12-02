@@ -7,13 +7,18 @@ const SITE_URL = 'https://jeremy-nwachukwu.vercel.app';
 
 const formatExcerpt = (content: string | null): string => {
 	if (!content) return '';
-	return content
+	const normalized = content
 		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
 		.replace(/[#*_`>\[\]]/g, '')
 		.replace(/\s+/g, ' ')
-		.trim()
-		.slice(0, 160);
+		.trim();
+	if (normalized.length <= 160) return normalized;
+	const shortened = normalized.slice(0, 160);
+	return shortened.replace(/\s+\S*$/, '') || shortened;
 };
+
+const formatTitle = (title: string | null): string =>
+	formatExcerpt(title).replace(/[()]/g, '\\$&') || 'Untitled post';
 
 async function getPosts() {
 	try {
@@ -24,7 +29,8 @@ async function getPosts() {
 				content: blog.content
 			})
 			.from(blog)
-			.orderBy(desc(blog.createdAt));
+			.orderBy(desc(blog.createdAt))
+			.limit(50);
 	} catch (error) {
 		console.error('[llms.txt] Failed to load blog posts:', error);
 		return [];
@@ -38,11 +44,10 @@ export const GET: RequestHandler = async () => {
 		posts.length > 0
 			? posts
 					.map((post) => {
-						const title = post.title?.trim() || post.slug;
+						const title = formatTitle(post.title) || formatTitle(post.slug);
+						const url = `${SITE_URL}/blog/${encodeURIComponent(post.slug)}`;
 						const excerpt = formatExcerpt(post.content);
-						return excerpt
-							? `- [${title}](${SITE_URL}/blog/${post.slug}): ${excerpt}`
-							: `- [${title}](${SITE_URL}/blog/${post.slug})`;
+						return excerpt ? `- [${title}](${url}): ${excerpt}` : `- [${title}](${url})`;
 					})
 					.join('\n')
 			: `- [Engineering Blog](${SITE_URL}/blog): Browse all published articles and engineering notes.`;

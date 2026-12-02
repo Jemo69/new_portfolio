@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
 	const internalLinks = [
 		{ label: 'Home', href: '/', reload: false },
@@ -10,8 +10,10 @@
 		{ label: 'LLMs.txt', href: '/llms.txt', reload: true }
 	];
 
-	const linkClass =
-		'border-2 border-stark-white/30 bg-onyx px-3 py-1.5 text-xs font-bold tracking-[0.14em] text-stark-white uppercase no-underline transition-colors duration-150 hover:border-stark-white hover:bg-stark-white hover:text-true-black';
+	const baseLinkClass =
+		'border-2 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase no-underline transition-colors duration-150';
+	const inactiveLinkClass = `${baseLinkClass} border-stark-white/30 bg-onyx text-stark-white hover:border-stark-white hover:bg-stark-white hover:text-true-black`;
+	const activeLinkClass = `${baseLinkClass} border-stark-white bg-stark-white text-true-black`;
 
 	function isActivePath(pathname: string, href: string): boolean {
 		return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
@@ -26,12 +28,12 @@
 
 		<nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-2">
 			{#each internalLinks as link}
-				{@const isActive = !link.reload && isActivePath($page.url.pathname, link.href)}
+				{@const isActive = !link.reload && isActivePath(page.url.pathname, link.href)}
 				<a
 					href={link.href}
 					aria-current={isActive ? 'page' : undefined}
 					data-sveltekit-reload={link.reload ? '' : undefined}
-					class={linkClass}
+					class={isActive ? activeLinkClass : inactiveLinkClass}
 				>
 					{link.label}
 				</a>
@@ -41,7 +43,7 @@
 				href="https://github.com/Jemo69"
 				target="_blank"
 				rel="noopener noreferrer"
-				class={linkClass}
+				class={inactiveLinkClass}
 			>
 				GitHub<span class="sr-only"> (opens in a new tab)</span>
 			</a>

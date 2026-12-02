@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
 
 	const navItems = [
@@ -57,7 +57,7 @@
 
 		<div class="hidden items-center gap-1 md:flex">
 			{#each navItems as item}
-				{@const isActive = isActivePath($page.url.pathname, item.href)}
+				{@const isActive = isActivePath(page.url.pathname, item.href)}
 				<a
 					href={item.href}
 					aria-current={isActive ? 'page' : undefined}
@@ -117,7 +117,7 @@
 	>
 		<div class="flex min-h-full flex-col items-center justify-center gap-3 px-6 py-20">
 			{#each navItems as item, i (item.href)}
-				{@const isActive = isActivePath($page.url.pathname, item.href)}
+				{@const isActive = isActivePath(page.url.pathname, item.href)}
 				<a
 					href={item.href}
 					aria-current={isActive ? 'page' : undefined}
