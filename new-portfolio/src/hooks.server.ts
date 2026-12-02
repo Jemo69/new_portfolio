@@ -5,8 +5,16 @@ export const handle: Handle = async ({ event, resolve }) => {
 	// SvelteKit emits its bootstrap as `<script>{ __sveltekit_... }`; keep this
 	// regex coupled to that markup so the per-request nonce actually applies.
 	const response = await resolve(event, {
-		transformPageChunk: ({ html }) =>
-			html.replace(/<script>(\s*\{\s*__sveltekit_)/g, `<script nonce="${nonce}">$1`)
+		transformPageChunk: ({ html }) => {
+			const transformed = html.replace(
+				/<script>(\s*\{\s*__sveltekit_)/g,
+				`<script nonce="${nonce}">$1`
+			);
+			if (html.includes('__sveltekit_') && transformed === html) {
+				console.error('[hooks] Failed to nonce the SvelteKit bootstrap script');
+			}
+			return transformed;
+		}
 	});
 
 	const csp = [

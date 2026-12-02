@@ -28,7 +28,7 @@
 
 		<nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-2">
 			{#each internalLinks as link}
-				{@const isActive = !link.reload && isActivePath(page.url.pathname, link.href)}
+				{@const isActive = isActivePath(page.url.pathname, link.href)}
 				<a
 					href={link.href}
 					aria-current={isActive ? 'page' : undefined}
@@ -45,7 +45,7 @@
 				rel="noopener noreferrer"
 				class={inactiveLinkClass}
 			>
-				GitHub<span class="sr-only"> (opens in a new tab)</span>
+				GitHub<span class="sr-only">{' (opens in a new tab)'}</span>
 			</a>
 		</nav>
 	</div>

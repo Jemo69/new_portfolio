@@ -9,7 +9,8 @@ const formatExcerpt = (content: string | null): string => {
 	if (!content) return '';
 	const normalized = content
 		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-		.replace(/[#*_`>\[\]]/g, '')
+		.replace(/<[^>]*>/g, ' ')
+		.replace(/[#*_`><\[\]]/g, '')
 		.replace(/\s+/g, ' ')
 		.trim();
 	if (normalized.length <= 160) return normalized;
@@ -17,8 +18,8 @@ const formatExcerpt = (content: string | null): string => {
 	return shortened.replace(/\s+\S*$/, '') || shortened;
 };
 
-const formatTitle = (title: string | null): string =>
-	formatExcerpt(title).replace(/[()]/g, '\\$&') || 'Untitled post';
+const formatTitle = (title: string | null, fallback: string): string =>
+	(formatExcerpt(title) || formatExcerpt(fallback) || 'Untitled post').replace(/[()]/g, '\\$&');
 
 async function getPosts() {
 	try {
@@ -44,7 +45,7 @@ export const GET: RequestHandler = async () => {
 		posts.length > 0
 			? posts
 					.map((post) => {
-						const title = formatTitle(post.title) || formatTitle(post.slug);
+						const title = formatTitle(post.title, post.slug);
 						const url = `${SITE_URL}/blog/${encodeURIComponent(post.slug)}`;
 						const excerpt = formatExcerpt(post.content);
 						return excerpt ? `- [${title}](${url}): ${excerpt}` : `- [${title}](${url})`;
@@ -72,7 +73,7 @@ ${postLines}
 	return new Response(body, {
 		headers: {
 			'Content-Type': 'text/plain; charset=utf-8',
-			'Cache-Control': 'public, max-age=0, s-maxage=300'
+			'Cache-Control': 'no-store'
 		}
 	});
 };
