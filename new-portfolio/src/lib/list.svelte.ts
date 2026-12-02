@@ -200,12 +200,15 @@ export function buildPageJsonLd(page: 'home' | 'about' | 'contact', description:
 			name: 'Contact // Jeremy Nwachukwu',
 			description,
 			inLanguage: 'en',
-			mainEntity: { '@id': PERSON_ID },
-			contactPoint: {
-				'@type': 'ContactPoint',
-				contactType: 'professional inquiries',
-				email: EMAIL,
-				availableLanguage: 'en'
+			mainEntity: {
+				'@type': 'Person',
+				'@id': PERSON_ID,
+				contactPoint: {
+					'@type': 'ContactPoint',
+					contactType: 'professional inquiries',
+					email: EMAIL,
+					availableLanguage: 'en'
+				}
 			}
 		},
 		buildBreadcrumbJsonLd([
