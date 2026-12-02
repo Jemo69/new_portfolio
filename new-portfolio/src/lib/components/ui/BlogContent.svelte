@@ -1,5 +1,78 @@
+<script module lang="ts">
+	export const EXCERPT_LENGTHS = {
+		index: 220,
+		seo: 155,
+		card: 140
+	} as const;
+
+	const HTML_ENTITY_MAP: Record<string, string> = {
+		'&amp;': '&',
+		'&lt;': '<',
+		'&gt;': '>',
+		'&quot;': '"',
+		'&#39;': "'",
+		'&nbsp;': ' '
+	};
+
+	export function formatDate(date: unknown): string | undefined {
+		if (!date) return undefined;
+		try {
+			const normalized = typeof date === 'string' ? date.replace(/^"|"$/g, '') : date;
+			const parsed = new Date(normalized as string | number | Date);
+			return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
+		} catch {
+			return undefined;
+		}
+	}
+
+	/** Strip markdown syntax into collapsed plain text for excerpts, descriptions, and word counts. */
+	export function stripMarkdown(markdown: string | null | undefined): string {
+		if (!markdown) return '';
+		return markdown
+			.replace(/```[\s\S]*?```/g, ' ')
+			.replace(/~~~[\s\S]*?~~~/g, ' ')
+			.replace(/!\[([^\]]*)\]\([^)]*\)/g, ' ')
+			.replace(/!\[([^\]]*)\]\[[^\]]*\]/g, ' ')
+			.replace(/^\s*\[[^\]]+\]:\s*\S+.*$/gm, ' ')
+			.replace(/\[\^[^\]]+\]/g, '')
+			.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+			.replace(/\[([^\]]+)\]\[[^\]]*\]/g, '$1')
+			.replace(/^\s*\|.*\|\s*$/gm, ' ')
+			.replace(/^#{1,6}\s+/gm, '')
+			.replace(/^\s*[=-]{2,}\s*$/gm, ' ')
+			.replace(/^\s*>+\s?/gm, '')
+			.replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, '')
+			.replace(/^\s*([-*_]){3,}\s*$/gm, ' ')
+			.replace(/`([^`]*)`/g, '$1')
+			.replace(/`/g, '')
+			.replace(/[*~]/g, '')
+			.replace(/(?<!\w)_+|_+(?!\w)/g, '')
+			.replace(/<[^>]+>/g, ' ')
+			.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (entity) => HTML_ENTITY_MAP[entity] ?? entity)
+			.replace(/\s+/g, ' ')
+			.trim();
+	}
+
+	/** Trim markdown or pre-stripped plain text at a word boundary for card/index/SEO excerpts. */
+	export function formatExcerpt(
+		input: string | null | undefined,
+		maxLength: number = EXCERPT_LENGTHS.index,
+		isPlain = false
+	): string {
+		const plain = isPlain ? (input ?? '').trim() : stripMarkdown(input);
+		if (!plain || plain.length <= maxLength) return plain;
+
+		const sliced = plain.slice(0, maxLength);
+		const lastSpace = sliced.lastIndexOf(' ');
+		const trimmed = (lastSpace > 0 ? sliced.slice(0, lastSpace) : sliced)
+			.trim()
+			.replace(/[.,;:!?-]+$/, '');
+		return `${trimmed}...`;
+	}
+</script>
+
 <script lang="ts">
-	import { Marked } from 'marked';
+	import { Marked, Renderer, type Tokens } from 'marked';
 	import { markedHighlight } from 'marked-highlight';
 	import hljs from 'highlight.js/lib/core';
 	import javascript from 'highlight.js/lib/languages/javascript';
@@ -33,7 +106,29 @@
 
 				return hljs.highlightAuto(code).value;
 			}
-		})
+		}),
+		{
+			renderer: {
+				image(this: Renderer, token: Tokens.Image): string {
+					const rendered = Renderer.prototype.image.call(this, token);
+					if (!rendered.startsWith('<img ')) {
+						return rendered;
+					}
+					return rendered.replace('<img ', '<img loading="lazy" decoding="async" ');
+				},
+				link(this: Renderer, token: Tokens.Link): string {
+					const rendered = Renderer.prototype.link.call(this, token);
+					const href = token.href.trim();
+					const isExternalHttp =
+						/^https?:\/\//i.test(href) &&
+						!/^https?:\/\/jeremy-nwachukwu\.vercel\.app(?:\/|$|\?|#)/i.test(href);
+					if (!rendered.startsWith('<a ') || !isExternalHttp) {
+						return rendered;
+					}
+					return rendered.replace('<a ', '<a rel="noopener noreferrer" ');
+				}
+			}
+		}
 	);
 
 	interface Props {
