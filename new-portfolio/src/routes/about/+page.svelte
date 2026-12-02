@@ -29,6 +29,7 @@
 	canonical={`${SITE_URL}/about`}
 	ogImage={PORTRAIT_URL}
 	ogImageAlt="Portrait of Ifeanyichukwu Jeremy Nwachukwu, software engineer"
+	twitterCard="summary"
 	{jsonLd}
 />
 

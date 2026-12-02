@@ -1,6 +1,12 @@
 <script lang="ts">
 	import Button from '$lib/components/ui/Button.svelte';
-	import { SITE_URL, PORTRAIT_URL, buildPageJsonLd, createResumeDownload } from '$lib/list.svelte';
+	import {
+		SITE_URL,
+		PORTRAIT_URL,
+		EMAIL,
+		buildPageJsonLd,
+		createResumeDownload
+	} from '$lib/list.svelte';
 	import { postContact, DownloadResume } from './data.remote';
 	import { reveal } from '$lib/actions/reveal';
 	import SEO from '$lib/components/SEO.svelte';
@@ -18,6 +24,7 @@
 	canonical={`${SITE_URL}/contact`}
 	ogImage={PORTRAIT_URL}
 	ogImageAlt="Portrait of Ifeanyichukwu Jeremy Nwachukwu, software engineer"
+	twitterCard="summary"
 	{jsonLd}
 />
 
@@ -52,17 +59,17 @@
 				</span>
 			</div>
 			<h1 class="max-w-xl text-4xl leading-[0.98] font-black tracking-[-0.02em] sm:text-6xl">
-				<span class="sr-only">Contact Jeremy Nwachukwu. </span>Establish comms
+				<span class="sr-only">Contact Jeremy Nwachukwu.</span>{' '}Establish comms
 			</h1>
 			<p class="max-w-lg text-lg leading-8 text-stark-white/80">
 				Contact Jeremy Nwachukwu for new builds, redesigns, and collaborations. Tell me what you're
 				working on and I'll get back to you.
 			</p>
 			<a
-				href="mailto:jemolife69@gmail.com"
+				href={`mailto:${EMAIL}`}
 				class="w-fit text-sm font-bold tracking-[0.08em] text-stark-white/80 underline decoration-stark-white/40 underline-offset-4 hover:text-stark-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stark-white"
 			>
-				jemolife69@gmail.com
+				{EMAIL}
 			</a>
 			<div class="flex flex-col items-start gap-4">
 				<span role="status" class="sr-only">
@@ -108,6 +115,7 @@
 							id="name"
 							name="name"
 							type="text"
+							autocomplete="name"
 							placeholder="Jeremy Nwachukwu"
 							required
 							class="w-full rounded-[10px] border-2 border-stark-white/40 bg-onyx px-4 py-3 text-base text-stark-white transition-colors duration-150 placeholder:text-gray-500 focus:border-stark-white focus:bg-true-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stark-white"
@@ -124,6 +132,7 @@
 							id="email"
 							name="email"
 							type="email"
+							autocomplete="email"
 							placeholder="you@company.com"
 							required
 							class="w-full rounded-[10px] border-2 border-stark-white/40 bg-onyx px-4 py-3 text-base text-stark-white transition-colors duration-150 placeholder:text-gray-500 focus:border-stark-white focus:bg-true-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stark-white"

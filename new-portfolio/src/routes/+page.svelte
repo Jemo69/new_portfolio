@@ -39,6 +39,7 @@
 	canonical={`${SITE_URL}/`}
 	ogImage={PORTRAIT_URL}
 	ogImageAlt="Portrait of Ifeanyichukwu Jeremy Nwachukwu, software engineer"
+	twitterCard="summary"
 	{jsonLd}
 />
 
@@ -78,7 +79,7 @@
 			<h1
 				class="max-w-3xl text-5xl leading-[0.95] font-black tracking-[-0.02em] sm:text-7xl lg:text-[5.5rem]"
 			>
-				<span class="sr-only">Software engineer and designer. </span>Code, design, ship.
+				<span class="sr-only">Software engineer and designer.</span>{' '}Code, design, ship.
 			</h1>
 			<p class="max-w-2xl text-lg leading-8 text-stark-white/85 sm:text-xl">
 				I'm Ifeanyichukwu Jeremy Nwachukwu — {agePhrase} full-stack software engineer and UI designer.

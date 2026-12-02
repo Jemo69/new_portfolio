@@ -66,6 +66,7 @@ export const birthDate = new Date(2008, 10, 9);
 
 export const SITE_URL = 'https://jeremy-nwachukwu.vercel.app';
 export const PERSON_ID = `${SITE_URL}/#person`;
+export const EMAIL = 'jemolife69@gmail.com';
 export const PORTRAIT_URL =
 	'https://8331whtezt.ufs.sh/f/KXoBapOHo7mg5ot2RXyDyEuRVm8kGiJwPQ6vNaUAhordHSTM';
 
@@ -91,7 +92,7 @@ export function buildPersonJsonLd(): Record<string, unknown> {
 		url: `${SITE_URL}/`,
 		image: PORTRAIT_URL,
 		jobTitle: 'Full-Stack Software Engineer & Designer',
-		email: 'jemolife69@gmail.com',
+		email: EMAIL,
 		sameAs: ['https://github.com/Jemo69'],
 		knowsAbout: [...skills, ...tools]
 	};
@@ -136,6 +137,7 @@ export function buildPageJsonLd(page: 'home' | 'about' | 'contact', description:
 				url: `${SITE_URL}/`,
 				name: 'Software Engineer & Designer // Jeremy Nwachukwu',
 				description,
+				inLanguage: 'en',
 				isPartOf: { '@id': `${SITE_URL}/#website` },
 				about: { '@id': PERSON_ID }
 			},
@@ -179,6 +181,7 @@ export function buildPageJsonLd(page: 'home' | 'about' | 'contact', description:
 				url: `${SITE_URL}/about`,
 				name: 'About // Jeremy Nwachukwu',
 				description,
+				inLanguage: 'en',
 				mainEntity: { '@id': PERSON_ID }
 			},
 			buildBreadcrumbJsonLd([
@@ -196,7 +199,14 @@ export function buildPageJsonLd(page: 'home' | 'about' | 'contact', description:
 			url: `${SITE_URL}/contact`,
 			name: 'Contact // Jeremy Nwachukwu',
 			description,
-			mainEntity: { '@id': PERSON_ID }
+			inLanguage: 'en',
+			mainEntity: { '@id': PERSON_ID },
+			contactPoint: {
+				'@type': 'ContactPoint',
+				contactType: 'professional inquiries',
+				email: EMAIL,
+				availableLanguage: 'en'
+			}
 		},
 		buildBreadcrumbJsonLd([
 			{ name: 'Home', path: '/' },
@@ -247,7 +257,10 @@ export async function downloadResumeAsset(
 	}
 }
 
-export function createResumeDownload(fetcher: () => Promise<ResumeDownloadPayload>) {
+export function createResumeDownload(fetcher: () => Promise<ResumeDownloadPayload>): {
+	resume: { downloading: boolean; error: string | null };
+	handleDownload: () => Promise<void>;
+} {
 	const resume = $state({ downloading: false, error: null as string | null });
 
 	async function handleDownload() {
