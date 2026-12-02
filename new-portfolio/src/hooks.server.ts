@@ -21,7 +21,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		"default-src 'self'",
 		`script-src 'self' 'nonce-${nonce}'`,
 		"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-		"font-src 'self' https://fonts.gstatic.com",
+		"font-src 'self' data: https://fonts.gstatic.com",
 		"img-src 'self' data: https:",
 		"connect-src 'self'",
 		"object-src 'none'",
