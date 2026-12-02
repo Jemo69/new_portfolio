@@ -23,6 +23,8 @@
 	let showModal = $state(false);
 
 	const numbered = (n: number) => String(n).padStart(2, '0');
+	const secondaryLinkClass =
+		'inline-flex cursor-pointer items-center justify-center rounded-[10px] border-2 border-stark-white bg-onyx font-bold tracking-[0.16em] text-stark-white uppercase no-underline transition-colors duration-150 hover:bg-stark-white hover:text-true-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stark-white';
 	const ticker = ['SvelteKit', 'TypeScript', 'Python', 'FastAPI', 'UI Engineering', 'React'];
 	const age = currentAge();
 	const agePhrase = formatAgePhrase(age);
@@ -84,12 +86,7 @@
 			</p>
 			<div class="flex flex-wrap gap-4">
 				<Button onclick={() => (showModal = true)}>Start a conversation</Button>
-				<a
-					href="#projects"
-					class="inline-flex cursor-pointer items-center justify-center rounded-[10px] border-2 border-stark-white bg-onyx px-6 py-3 text-sm font-bold tracking-[0.16em] text-stark-white uppercase no-underline transition-colors duration-150 hover:bg-stark-white hover:text-true-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stark-white"
-				>
-					View projects
-				</a>
+				<a href="#projects" class="{secondaryLinkClass} px-6 py-3 text-sm"> View projects </a>
 			</div>
 		</div>
 
@@ -134,10 +131,13 @@
 	<!-- CAPABILITIES -->
 	<section
 		use:reveal
+		aria-labelledby="capabilities-heading"
 		class="flex flex-col gap-6 border-2 border-t-0 border-stark-white bg-true-black p-8 sm:p-12"
 	>
 		<div class="flex items-center justify-between border-b-2 border-stark-white/25 pb-4">
-			<h2 class="text-sm font-black tracking-[0.24em] uppercase">Capabilities</h2>
+			<h2 id="capabilities-heading" class="text-sm font-black tracking-[0.24em] uppercase">
+				Capabilities
+			</h2>
 			<p class="hidden text-xs font-bold tracking-[0.18em] text-stark-white/50 uppercase sm:block">
 				Full stack systems
 			</p>
@@ -159,10 +159,16 @@
 	<!-- PROJECTS (inverted panel for rhythm) -->
 	<section
 		id="projects"
+		aria-labelledby="projects-heading"
 		class="scroll-mt-24 border-2 border-stark-white bg-stark-white p-8 sm:p-12"
 	>
 		<div class="flex items-center justify-between border-b-2 border-true-black pb-4">
-			<h2 class="text-sm font-black tracking-[0.24em] text-true-black uppercase">Projects</h2>
+			<h2
+				id="projects-heading"
+				class="text-sm font-black tracking-[0.24em] text-true-black uppercase"
+			>
+				Projects
+			</h2>
 			<p class="hidden text-xs font-bold tracking-[0.18em] text-true-black/50 uppercase sm:block">
 				Selected builds
 			</p>
@@ -170,6 +176,7 @@
 
 		<div class="mt-8 flex flex-col gap-6">
 			{#each projects as project, i}
+				{@const isGitHubRepo = Boolean(project.link?.includes('github.com'))}
 				<article
 					class="grid grid-cols-1 gap-5 border-2 border-true-black bg-true-black p-6 transition-colors duration-150 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-8 sm:p-7"
 				>
@@ -194,12 +201,12 @@
 					</div>
 
 					<div class="flex items-center justify-start sm:justify-end">
-						{#if project.link}
+						{#if isGitHubRepo && project.link}
 							<a
 								href={project.link}
 								target="_blank"
 								rel="noreferrer"
-								class="inline-flex cursor-pointer items-center justify-center rounded-[10px] border-2 border-stark-white bg-onyx px-4 py-2 text-xs font-bold tracking-[0.16em] text-stark-white uppercase no-underline transition-colors duration-150 hover:bg-stark-white hover:text-true-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stark-white"
+								class="{secondaryLinkClass} px-4 py-2 text-xs"
 							>
 								Open project<span class="sr-only">: {project.name} (opens in new tab)</span>
 							</a>
@@ -217,11 +224,16 @@
 	</section>
 
 	<!-- BLOG -->
-	<section class="flex flex-col border-2 border-t-0 border-stark-white bg-true-black p-8 sm:p-12">
+	<section
+		aria-labelledby="transmissions-heading"
+		class="flex flex-col border-2 border-t-0 border-stark-white bg-true-black p-8 sm:p-12"
+	>
 		<div
 			class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-stark-white/25 pb-4"
 		>
-			<h2 class="text-sm font-black tracking-[0.24em] uppercase">Transmissions</h2>
+			<h2 id="transmissions-heading" class="text-sm font-black tracking-[0.24em] uppercase">
+				Transmissions
+			</h2>
 			<div class="flex items-center gap-4">
 				<p
 					class="hidden text-xs font-bold tracking-[0.18em] text-stark-white/50 uppercase sm:block"

@@ -82,7 +82,7 @@ export function formatAgePhrase(age = currentAge()): string {
 	return `${article} ${age}-year-old`;
 }
 
-export function buildPersonJsonLd() {
+export function buildPersonJsonLd(): Record<string, unknown> {
 	return {
 		'@type': 'Person',
 		'@id': PERSON_ID,
@@ -97,7 +97,9 @@ export function buildPersonJsonLd() {
 	};
 }
 
-export function buildBreadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
+export function buildBreadcrumbJsonLd(
+	items: Array<{ name: string; path: string }>
+): Record<string, unknown> {
 	return {
 		'@type': 'BreadcrumbList',
 		itemListElement: items.map((item, index) => ({
@@ -125,7 +127,17 @@ export function buildPageJsonLd(page: 'home' | 'about' | 'contact', description:
 				url: `${SITE_URL}/`,
 				name: 'Jeremy Nwachukwu',
 				description,
+				inLanguage: 'en',
 				publisher: { '@id': PERSON_ID }
+			},
+			{
+				'@type': 'WebPage',
+				'@id': `${SITE_URL}/#webpage`,
+				url: `${SITE_URL}/`,
+				name: 'Software Engineer & Designer // Jeremy Nwachukwu',
+				description,
+				isPartOf: { '@id': `${SITE_URL}/#website` },
+				about: { '@id': PERSON_ID }
 			},
 			buildPersonJsonLd(),
 			{
@@ -137,6 +149,8 @@ export function buildPageJsonLd(page: 'home' | 'about' | 'contact', description:
 					const cleanUrl = project.link?.replace(/\.git$/, '');
 					const isGitHubRepo = Boolean(cleanUrl?.includes('github.com'));
 					const repoUrl = isGitHubRepo ? cleanUrl : undefined;
+					const projectUrl =
+						repoUrl ?? (project.name === 'Portfolio Website' ? SITE_URL : undefined);
 
 					return {
 						'@type': 'ListItem',
@@ -146,7 +160,8 @@ export function buildPageJsonLd(page: 'home' | 'about' | 'contact', description:
 							name: project.name,
 							description: project.description,
 							keywords: project.stack,
-							...(repoUrl ? { codeRepository: repoUrl, url: repoUrl } : {}),
+							...(repoUrl ? { codeRepository: repoUrl } : {}),
+							...(projectUrl ? { url: projectUrl } : {}),
 							author: { '@id': PERSON_ID }
 						}
 					};

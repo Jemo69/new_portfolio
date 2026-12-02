@@ -70,10 +70,10 @@
 				I build fast web applications, APIs, and interfaces across the frontend, the backend, and the
 				line between them.
 			</p>
-			<div
-				class="flex flex-wrap items-center justify-center gap-4 lg:justify-start"
-				aria-busy={resume.downloading}
-			>
+			<div class="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+				<span role="status" class="sr-only">
+					{resume.downloading ? 'Downloading resume' : ''}
+				</span>
 				<Button onclick={handleDownload} variant="secondary" disabled={resume.downloading}>
 					{resume.downloading ? 'Downloading...' : 'Download resume'}
 				</Button>
@@ -87,9 +87,15 @@
 	<div class="grid grid-cols-1 gap-12 lg:grid-cols-[2fr_1fr]">
 		<!-- LEFT COLUMN -->
 		<div class="flex flex-col gap-12">
-			<section class="border-2 border-stark-white bg-true-black p-6 sm:p-8" use:reveal>
+			<section
+				aria-labelledby="story-heading"
+				class="border-2 border-stark-white bg-true-black p-6 sm:p-8"
+				use:reveal
+			>
 				<div class="mb-6 flex items-center justify-between border-b-2 border-stark-white/25 pb-4">
-					<h2 class="text-sm font-black tracking-[0.24em] uppercase">Story & philosophy</h2>
+					<h2 id="story-heading" class="text-sm font-black tracking-[0.24em] uppercase">
+						Story & philosophy
+					</h2>
 				</div>
 				<p class="max-w-2xl leading-relaxed text-stark-white/80">
 					I learned to code by building things I wanted to exist and breaking them until they
@@ -100,9 +106,15 @@
 				</p>
 			</section>
 
-			<section class="border-2 border-stark-white bg-true-black p-6 sm:p-8" use:reveal>
+			<section
+				aria-labelledby="experience-heading"
+				class="border-2 border-stark-white bg-true-black p-6 sm:p-8"
+				use:reveal
+			>
 				<div class="mb-6 flex items-center justify-between border-b-2 border-stark-white/25 pb-4">
-					<h2 class="text-sm font-black tracking-[0.24em] uppercase">Field experience</h2>
+					<h2 id="experience-heading" class="text-sm font-black tracking-[0.24em] uppercase">
+						Field experience
+					</h2>
 				</div>
 				<div class="flex flex-col gap-8">
 					{#each experiences as experience}
@@ -122,9 +134,15 @@
 
 		<!-- RIGHT COLUMN -->
 		<aside class="flex flex-col gap-12">
-			<section class="border-2 border-stark-white bg-true-black p-6 sm:p-8" use:reveal>
+			<section
+				aria-labelledby="tools-heading"
+				class="border-2 border-stark-white bg-true-black p-6 sm:p-8"
+				use:reveal
+			>
 				<div class="mb-6 flex items-center justify-between border-b-2 border-stark-white/25 pb-4">
-					<h2 class="text-sm font-black tracking-[0.24em] uppercase">Technical tools</h2>
+					<h2 id="tools-heading" class="text-sm font-black tracking-[0.24em] uppercase">
+						Technical tools
+					</h2>
 				</div>
 				<div class="flex flex-wrap gap-2">
 					{#each tools as tool}
@@ -137,15 +155,20 @@
 				</div>
 			</section>
 
-			<section class="border-2 border-stark-white bg-true-black p-6 sm:p-8">
+			<section
+				aria-labelledby="visual-data-heading"
+				class="border-2 border-stark-white bg-true-black p-6 sm:p-8"
+			>
 				<div class="mb-6 flex items-center justify-between border-b-2 border-stark-white/25 pb-4">
-					<h2 class="text-sm font-black tracking-[0.24em] uppercase">Visual data</h2>
+					<h2 id="visual-data-heading" class="text-sm font-black tracking-[0.24em] uppercase">
+						Visual data
+					</h2>
 				</div>
 				<div class="mb-6 grid grid-cols-2 gap-4">
 					<div class="border-2 border-stark-white/30">
 						<img
 							src="https://8331whtezt.ufs.sh/f/KXoBapOHo7mg5KZJGLyDyEuRVm8kGiJwPQ6vNaUAhordHSTM"
-							alt="Jeremy Nwachukwu outside of software engineering"
+							alt="Jeremy Nwachukwu in a black suit and bow tie posing beside an ornate chair"
 							width="320"
 							height="320"
 							loading="lazy"
@@ -156,7 +179,7 @@
 					<div class="border-2 border-stark-white/30">
 						<img
 							src="https://8331whtezt.ufs.sh/f/KXoBapOHo7mgRRf9PvaNCdjpzBuK7vHeO4FDo5b1GXgw8Q2c"
-							alt="Jeremy Nwachukwu involved in community and personal hobbies"
+							alt="Painted portrait of Jeremy Nwachukwu wearing an orange shirt"
 							width="320"
 							height="320"
 							loading="lazy"

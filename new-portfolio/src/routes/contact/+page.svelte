@@ -64,7 +64,10 @@
 			>
 				jemolife69@gmail.com
 			</a>
-			<div class="flex flex-col items-start gap-4" aria-busy={resume.downloading}>
+			<div class="flex flex-col items-start gap-4">
+				<span role="status" class="sr-only">
+					{resume.downloading ? 'Downloading resume' : ''}
+				</span>
 				<Button onclick={handleDownload} variant="secondary" disabled={resume.downloading}>
 					{resume.downloading ? 'Downloading...' : 'Download resume'}
 				</Button>
@@ -74,11 +77,17 @@
 			</div>
 		</div>
 
-		<div use:reveal class="border-2 border-stark-white bg-true-black p-6 sm:p-8">
+		<section
+			aria-labelledby="contact-form-heading"
+			use:reveal
+			class="border-2 border-stark-white bg-true-black p-6 sm:p-8"
+		>
 			<div
 				class="mb-8 flex items-center justify-between gap-4 border-b-2 border-stark-white/25 pb-5"
 			>
-				<h2 class="text-2xl font-black tracking-[0.08em] uppercase">Start the conversation</h2>
+				<h2 id="contact-form-heading" class="text-2xl font-black tracking-[0.08em] uppercase">
+					Start the conversation
+				</h2>
 				<span
 					class="hidden text-[10px] font-bold tracking-[0.2em] text-stark-white/50 uppercase sm:block"
 				>
@@ -149,7 +158,7 @@
 					<Button type="submit" class="w-full sm:w-auto">Send message</Button>
 				</div>
 			</form>
-		</div>
+		</section>
 	</div>
 </div>
 
