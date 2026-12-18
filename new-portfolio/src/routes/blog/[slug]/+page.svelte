@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { afterNavigate } from '$app/navigation';
 	import BlogContent, {
 		EXCERPT_LENGTHS,
 		formatDate,
@@ -7,8 +6,7 @@
 		stripMarkdown
 	} from '$lib/components/ui/BlogContent.svelte';
 	import SEO from '$lib/components/SEO.svelte';
-	import { recordView } from '../data.remote';
-	import { claimView, formatViews, getSessionId } from '$lib/views';
+	import { formatViews } from '$lib/views';
 
 	interface PostType {
 		title: string;
@@ -25,31 +23,8 @@
 
 	const blogpost = $derived(data.post);
 
-	// Server-rendered count, replaced by the authoritative one once this visit
-	// has been verified and recorded.
-	let syncedViews = $state<number | null>(null);
-	let lastSlug = $state<string | undefined>(undefined);
-	const views = $derived(syncedViews ?? blogpost?.views ?? 0);
-
-	afterNavigate(() => {
-		const slug = blogpost?.slug;
-		if (slug !== lastSlug) {
-			syncedViews = null;
-			lastSlug = slug;
-		}
-		if (!slug) return;
-
-		// The browser decides whether this is a new view. A refresh, or coming
-		// back to the post inside the dedupe window, is the same view — so no
-		// request is made and the server count stays untouched.
-		if (!claimView(slug)) return;
-
-		// The session id rides along so the server can classify this as a first
-		// read or a reread instead of trusting the raw increment.
-		recordView({ slug, sessionId: getSessionId() }).then((result) => {
-			if (result.views !== null && blogpost?.slug === slug) syncedViews = result.views;
-		});
-	});
+	// Counted on the server: every render of this page is one view.
+	const views = $derived(blogpost?.views ?? 0);
 
 	const siteUrl = 'https://jeremy-nwachukwu.vercel.app';
 

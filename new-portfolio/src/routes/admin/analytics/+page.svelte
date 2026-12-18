@@ -96,8 +96,9 @@
 
 		<p class="mt-4 max-w-3xl text-xs leading-6 text-stark-white/50">
 			A <span class="text-stark-white/80">read</span> is a session's first visit to a post; a
-			<span class="text-stark-white/80">reread</span> is any visit after that, counted at most once
-			every five minutes. Reads plus rereads equals views.
+			<span class="text-stark-white/80">reread</span> is any visit after that. Reads plus rereads
+			equals views. Rereads stopped being recorded when the counter went back to counting every
+			server render, so the reread and reader columns hold their last tracked values.
 		</p>
 	{:else}
 		<div class="mt-10 border-2 border-dashed border-stark-white/40 p-16 text-center">

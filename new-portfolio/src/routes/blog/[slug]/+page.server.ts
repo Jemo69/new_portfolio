@@ -1,13 +1,13 @@
 import { error } from '@sveltejs/kit';
 import { db } from '$lib/server/db';
 import { blog } from '$lib/server/db/schema';
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
 
-// Views are deliberately NOT counted here. This load runs on hover preloads,
-// refreshes, back/forward and every bot hit, so incrementing in it credits
-// views that never happened. The client claims a view first (see $lib/views)
-// and only then calls recordView.
+// Old counting rule: every server render of the post counts one view —
+// initial load, refresh, back/forward, hover preloads and bots alike. It
+// counts requests rather than readers, but it needs no client cooperation
+// and never loses a view.
 export const load: PageServerLoad = async ({ params }) => {
 	const post = await db.select().from(blog).where(eq(blog.slug, params.slug)).limit(1);
 
@@ -15,7 +15,13 @@ export const load: PageServerLoad = async ({ params }) => {
 		throw error(404, 'Blog post not found!');
 	}
 
+	const [updated] = await db
+		.update(blog)
+		.set({ views: sql`${blog.views} + 1` })
+		.where(eq(blog.slug, params.slug))
+		.returning({ views: blog.views });
+
 	return {
-		post: { ...post[0], views: post[0].views ?? 0 }
+		post: { ...post[0], views: updated?.views ?? post[0].views ?? 0 }
 	};
 };
